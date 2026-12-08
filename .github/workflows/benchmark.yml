@@ -38,7 +38,7 @@ jobs:
 
       - name: Set up Rust
         if: steps.check_benchmarks.outputs.benchmarks_exist == 'true'
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
 
       - name: Create virtual environment
         if: steps.check_benchmarks.outputs.benchmarks_exist == 'true'
@@ -99,7 +99,7 @@ jobs:
           name: benchmark-results
 
       - name: Store benchmark results
-        uses: benchmark-action/github-action-benchmark@v1
+        uses: benchmark-action/github-action-benchmark@4322e5726e6334590d251fc4f92bec0efafc45dc # v1
         with:
           tool: "pytest"
           output-file-path: benchmark-results.json
