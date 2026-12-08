@@ -21,16 +21,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 
 [[package]]
-name = "buffer"
-version = "0.1.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aab7228d32b5d95be40adeba1d9461c8547b5dadf5f9cbfba09b6d578991df28"
-dependencies = [
- "arrayvec 0.5.2",
- "mac",
-]
-
-[[package]]
 name = "bumpalo"
 version = "3.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -158,9 +148,9 @@ checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
 name = "lock_api"
-version = "0.4.14"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "224399e74b87b5f3557511d98dff8b14089b3dadafcab6bb93eab67d3aace965"
+checksum = "65d91b22da179613dcf4d6ec8349563f52a363f6849e03b00dd0a185ec4a59af"
 dependencies = [
  "scopeguard",
 ]
@@ -216,9 +206,9 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "parking_lot"
-version = "0.12.5"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "93857453250e3077bd71ff98b6a65ea6621a19bb0f559a85248955ac12c45a1a"
+checksum = "a9cf937ca4e1d0b7578784559063422fc39ae7c5a00f02471f2614d5486fd226"
 dependencies = [
  "lock_api",
  "parking_lot_core",
@@ -226,11 +216,10 @@ dependencies = [
 
 [[package]]
 name = "parking_lot_core"
-version = "0.9.12"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2621685985a2ebf1c516881c026032ac7deafcda1a2c9b7850dc81e3dfcb64c1"
+checksum = "9cfff060068cc18aa7815010fcaf80c68c7fb9e85fc7f5c0f9bf142c21d19826"
 dependencies = [
- "cfg-if",
  "libc",
  "redox_syscall",
  "smallvec",
@@ -239,9 +228,9 @@ dependencies = [
 
 [[package]]
 name = "pastey"
-version = "0.1.1"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35fb2e5f958ec131621fdd531e9fc186ed768cbe395337403ae56c17a74c68ec"
+checksum = "2ee67f1008b1ba2321834326597b8e186293b049a023cdef258527550b9935b4"
 
 [[package]]
 name = "pin-project-lite"
@@ -256,10 +245,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85"
 
 [[package]]
-name = "pre-rfc3243-libtw2-common"
-version = "0.1.0"
+name = "pre-rfc3243-libtw2-buffer"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6715127db3f516b89e46baa48bd571ded37e0bb5d912fc5924032d17ee7b372a"
+checksum = "6fda667b6e49bafdb17983aa42d94dc1f2da9a92152e8f4137cea4407dacd944"
+dependencies = [
+ "arrayvec 0.5.2",
+ "mac",
+]
+
+[[package]]
+name = "pre-rfc3243-libtw2-common"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "448ce3312bff7d1e4fdfc1d87ef1b1e86cde0cda0fe1e2d7ea99bad51bbe4f2e"
 dependencies = [
  "arrayvec 0.5.2",
  "zerocopy",
@@ -267,77 +266,86 @@ dependencies = [
 
 [[package]]
 name = "pre-rfc3243-libtw2-gamenet-common"
-version = "0.1.1"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "465e220f11170e7ee0dfe2c874d2731266cb486c661718620a786f242c02ad61"
+checksum = "3bb02a3acc6f7f2919eb962f6be1551d2f0882166c6ba22e5792c3055e629712"
 dependencies = [
  "arrayvec 0.5.2",
- "buffer",
+ "pre-rfc3243-libtw2-buffer",
  "pre-rfc3243-libtw2-common",
  "pre-rfc3243-libtw2-packer",
+ "pre-rfc3243-libtw2-warn",
  "serde",
  "serde_derive",
- "uuid 0.8.2",
- "warn",
+ "uuid",
  "zerocopy",
 ]
 
 [[package]]
 name = "pre-rfc3243-libtw2-gamenet-ddnet"
-version = "0.1.1"
+version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "857fb1fb6c271d1cfa395ea7b646aa0c29990c1581320da2362a521577830b77"
+checksum = "c3afd672bc5cd662ef1e1eba93e6a9e31bf691edc6303508283e984c9eeb23dd"
 dependencies = [
  "arrayvec 0.5.2",
- "buffer",
+ "pre-rfc3243-libtw2-buffer",
  "pre-rfc3243-libtw2-common",
  "pre-rfc3243-libtw2-gamenet-common",
  "pre-rfc3243-libtw2-gamenet-snap",
  "pre-rfc3243-libtw2-packer",
- "uuid 0.8.2",
- "warn",
+ "pre-rfc3243-libtw2-warn",
+ "uuid",
 ]
 
 [[package]]
 name = "pre-rfc3243-libtw2-gamenet-snap"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3d2ed0cac03d396645a80ff78b8f8e6ccddfee7415ac10d8adf71cf0b6ddab75"
+checksum = "1660afb92ef0477083ed198b4ef331e5451a5f6c3748916a19981d4881d3307b"
 dependencies = [
- "buffer",
+ "pre-rfc3243-libtw2-buffer",
  "pre-rfc3243-libtw2-common",
  "pre-rfc3243-libtw2-gamenet-common",
  "pre-rfc3243-libtw2-packer",
- "warn",
+ "pre-rfc3243-libtw2-warn",
 ]
 
 [[package]]
 name = "pre-rfc3243-libtw2-gamenet-teeworlds-0-7"
-version = "0.1.1"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4e457ad37caedbc3bb00b5e98084b04d191177e9e2ccef32abb23314ca1a944a"
+checksum = "9b016953cf095e825dc0cb1264d812555af2e480db0d24b4e5cf5b17e1d1b6d9"
 dependencies = [
  "arrayvec 0.5.2",
- "buffer",
+ "pre-rfc3243-libtw2-buffer",
  "pre-rfc3243-libtw2-common",
  "pre-rfc3243-libtw2-gamenet-common",
  "pre-rfc3243-libtw2-gamenet-snap",
  "pre-rfc3243-libtw2-packer",
- "uuid 0.8.2",
- "warn",
+ "pre-rfc3243-libtw2-warn",
+ "uuid",
 ]
 
 [[package]]
 name = "pre-rfc3243-libtw2-packer"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cf3e1a71fc1ddb7004182840ccefd6838e4ec3efde922a8da990587ad69def22"
+checksum = "511f72e84d418e48e65e4b75cf7264b13f5589883a66fda73e67032f242858b3"
 dependencies = [
  "arrayvec 0.5.2",
- "buffer",
+ "pre-rfc3243-libtw2-buffer",
  "pre-rfc3243-libtw2-common",
- "uuid 0.8.2",
- "warn",
+ "pre-rfc3243-libtw2-warn",
+ "uuid",
+]
+
+[[package]]
+name = "pre-rfc3243-libtw2-warn"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "31757edf7afbb5bbfc69fe65d831be4b93494ad2a8695b32c9b3a4ebfdcddb43"
+dependencies = [
+ "log 0.3.9",
 ]
 
 [[package]]
@@ -351,9 +359,9 @@ dependencies = [
 
 [[package]]
 name = "pyo3"
-version = "0.29.3"
+version = "0.30.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "700d18fa267b73b9b521fd7e13580e2f446916f176cacee1ab63fcc8191f1655"
+checksum = "229ca13b8a15bb0d1487b81ab975bfcd97513416499a8312011b6036e42e0de4"
 dependencies = [
  "libc",
  "once_cell",
@@ -365,18 +373,18 @@ dependencies = [
 
 [[package]]
 name = "pyo3-build-config"
-version = "0.29.3"
+version = "0.30.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b3fc0c4d08f6bb10e71fe39dfb9e2f59c6eb6854e22ec8092f50c69a4499adb"
+checksum = "70130e2b6dd1ee589a8788026a429561ca5c40fa7a2fa7914c2282eddae24700"
 dependencies = [
  "target-lexicon",
 ]
 
 [[package]]
 name = "pyo3-ffi"
-version = "0.29.3"
+version = "0.30.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dfc0b8e19df29aad7086cf977bb0c2a2f143e30567eb113e9cf72b62ca698330"
+checksum = "5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4"
 dependencies = [
  "libc",
  "pyo3-build-config",
@@ -384,26 +392,26 @@ dependencies = [
 
 [[package]]
 name = "pyo3-macros"
-version = "0.29.3"
+version = "0.30.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6100e8a4b5eba53afaa5ed078364851a0b2499c553a44c31026b929049b49dc6"
+checksum = "c46d2e5862c7bb8207e3b639f713dda3c499933444784154c11d013c5a691b60"
 dependencies = [
  "proc-macro2",
  "pyo3-macros-backend",
  "quote",
- "syn 2.0.119",
+ "syn 3.0.10",
 ]
 
 [[package]]
 name = "pyo3-macros-backend"
-version = "0.29.3"
+version = "0.30.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6143877a16e82b5a727b7127ff4cd86858a24a28d745d72f43e6f227c7b1bdb3"
+checksum = "38b89f066f2ae72a2aef52d1537ca2fcd104440ebfadee06e97aa90738a25b9b"
 dependencies = [
  "heck",
  "proc-macro2",
  "quote",
- "syn 2.0.119",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -423,9 +431,9 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
 name = "redox_syscall"
-version = "0.5.18"
+version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ed2bf2547551a7053d6fdfafda3f938979645c44812fbfcda098faae3f1a362d"
+checksum = "580c875845b41ecb1564ad1ae4703044cef774145e3d7a94dc2b3fa7c97868fd"
 dependencies = [
  "bitflags",
 ]
@@ -547,7 +555,7 @@ dependencies = [
  "arrayvec 0.7.8",
  "nom",
  "serde",
- "uuid 1.29.3",
+ "uuid",
 ]
 
 [[package]]
@@ -568,11 +576,11 @@ dependencies = [
  "serde",
  "serde_json",
  "smallvec",
- "syn 2.0.119",
+ "syn 3.0.10",
  "teehistorian",
  "tempfile",
  "thiserror",
- "uuid 1.29.3",
+ "uuid",
  "warn",
 ]
 
@@ -614,15 +622,6 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
-
-[[package]]
-name = "uuid"
-version = "0.8.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bc5cf98d8186244414c848017f0e2676b3fcb46807f6668a97dfe67359a3c4b7"
-dependencies = [
- "serde",
-]
 
 [[package]]
 name = "uuid"
