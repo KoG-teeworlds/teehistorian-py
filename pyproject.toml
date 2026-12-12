@@ -44,7 +44,8 @@ dev = [
     "pre-commit>=2.0",
 ]
 docs = ["mkdocs>=1.5", "mkdocs-material>=9.0", "mkdocstrings[python]>=0.24"]
-test = ["pytest>=7.0", "pytest-cov>=4.0", "pytest-benchmark>=4.0"]
+test = ["pytest>=7.0", "pytest-cov>=4.0", "pytest-benchmark>=4.0", "hypothesis>=6.0"]
+yaml = ["pyyaml>=6.0"]
 
 [project.urls]
 Homepage = "https://github.com/KoG-teeworlds/teehistorian-py"
