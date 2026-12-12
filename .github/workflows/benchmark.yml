@@ -18,7 +18,7 @@ jobs:
       results-exist: ${{ steps.check_results.outputs.results_exist }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Check if benchmarks directory exists
         id: check_benchmarks
@@ -32,13 +32,15 @@ jobs:
 
       - name: Set up Python
         if: steps.check_benchmarks.outputs.benchmarks_exist == 'true'
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c # v4
         with:
           python-version: "3.11"
 
       - name: Set up Rust
         if: steps.check_benchmarks.outputs.benchmarks_exist == 'true'
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
 
       - name: Create virtual environment
         if: steps.check_benchmarks.outputs.benchmarks_exist == 'true'
@@ -76,7 +78,7 @@ jobs:
 
       - name: Upload benchmark results
         if: github.event_name == 'push' && steps.check_results.outputs.results_exist == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: benchmark-results
           path: benchmark-results.json
@@ -91,15 +93,15 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Download benchmark results
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: benchmark-results
 
       - name: Store benchmark results
-        uses: benchmark-action/github-action-benchmark@v1
+        uses: benchmark-action/github-action-benchmark@4322e5726e6334590d251fc4f92bec0efafc45dc # v1
         with:
           tool: "pytest"
           output-file-path: benchmark-results.json
