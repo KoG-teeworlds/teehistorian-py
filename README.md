@@ -62,6 +62,25 @@ for chunk in parser:
 writer.save("modified.teehistorian")
 ```
 
+## Size and volume statistics
+
+How big is a recording per player and hour, and how long does it take to read? `teehistorian_py.stats` reads files and
+counts; it never writes and does not interpret what the players did.
+
+```bash
+python -m teehistorian_py.stats server.teehistorian [more.teehistorian ...]   # a report per file; --json for data
+```
+
+```python
+from teehistorian_py import stats
+
+s = stats.summarize("server.teehistorian")  # tick_rate=50 by default
+print(s.bytes_per_player_hour, s.chunks_per_second, s.by_type)
+```
+
+Ticks come from the `TickSkip` records and from the implicit ticks the server leaves out; a player counts from its `Join`
+to its `Drop`. `chunks_per_second` includes the Python loop that counts the chunks, so it is below the parser's own speed.
+
 ## Chunk Types
 
 All validated chunk wrappers inherit from `ValidatedChunk` with coercive field validation.
