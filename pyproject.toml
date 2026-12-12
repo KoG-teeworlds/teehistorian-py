@@ -53,8 +53,8 @@ Documentation = "https://kog-teeworlds.github.io/teehistorian-py/"
 Repository = "https://github.com/KoG-teeworlds/teehistorian-py"
 "Bug Tracker" = "https://github.com/KoG-teeworlds/teehistorian-py/issues"
 
-# Scripts would go here when implemented
-# [project.scripts]
+[project.scripts]
+teehistorian-py = "teehistorian_py.cli:main"
 
 [tool.maturin]
 python-source = "src/python"
