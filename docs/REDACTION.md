@@ -2,7 +2,7 @@
 title: Raw recordings and redacted copies
 summary: The raw teehistorian is the immutable master for the anticheat; every other use gets a derived, redacted copy made by a deterministic, versioned function.
 audience: developer
-status: design-only
+status: partial
 ---
 
 # Raw recordings and redacted copies
@@ -11,7 +11,7 @@ Owner decisions (2026-12-12): recordings are kept forever and store everything r
 
 This document lives here and not in kog-2.0-server because the redaction function, the policy format and the reading rules belong to the library that parses and writes the format. What the archive holds and who may read the bucket is the archive note of the server repository (`docs/TEEHISTORIAN-ARCHIVE.md`, with #420); it should link here.
 
-Status: `design-only` until the code lands. Section 7 names what is in open pull requests.
+Status: `partial`. The function, the policy format, the manifest and the tests exist (section 7); the archive, the broker and the vendored detector do not.
 
 ## 1. Principles
 
@@ -158,7 +158,7 @@ for chunk in th.Teehistorian.from_file(path):   # read-only, bounded, incrementa
 In open pull requests of this repository:
 
 1. `teehistorian_py.redaction`: `redact()`, `redact_file()`, `verify()`, the policy loader and schema, the manifest, `policies/shared.json`, tests (golden fixtures from the library's writer, seeded random round trips, hypothesis properties where installed).
-2. The command `teehistorian-py redact <in> <out> --policy <file>`.
+2. The command `teehistorian-py redact <in> <out> --policy <file>` (separate pull request).
 
 Planned: the vendored detector and the `device_code` / `password` / `token` / `personal` classes for policies that keep chat; a Rust fuzz target for the reader (the repository has no fuzz setup; the random round-trip tests are the stand-in); the broker, bucket policy and encryption in the infrastructure repositories.
 
