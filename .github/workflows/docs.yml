@@ -17,7 +17,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -39,7 +39,7 @@ jobs:
 
       - name: Set up Python
         if: steps.check_docs.outputs.docs_exist == 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: 3.x
 
@@ -49,7 +49,7 @@ jobs:
 
       - name: Cache dependencies
         if: steps.check_docs.outputs.docs_exist == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           key: mkdocs-material-${{ env.cache_id }}
           path: ~/.cache
@@ -70,7 +70,7 @@ jobs:
     if: github.event_name == 'pull_request'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check if docs exist
         id: check_docs
@@ -84,7 +84,7 @@ jobs:
 
       - name: Set up Python
         if: steps.check_docs.outputs.docs_exist == 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: 3.x
 
