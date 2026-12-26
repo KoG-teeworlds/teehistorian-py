@@ -11,7 +11,7 @@ permissions:
 jobs:
   benchmark:
     name: Run Benchmarks
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, heavy]
     outputs:
       results-exist: ${{ steps.check_results.outputs.results_exist }}
 
@@ -84,7 +84,7 @@ jobs:
     name: Publish Benchmark Results
     if: github.event_name == 'push' && needs.benchmark.outputs.results-exist == 'true'
     needs: benchmark
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, light]
     permissions:
       contents: write
 
