@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "shared",
+  "version": 1,
+  "description": "Copies that leave the restricted zone: every chat line, every whisper and the arguments of every command are replaced; the commands themselves, inputs, positions and timing stay.",
+  "chat": "redact",
+  "whisper": "redact",
+  "commands": {"default": "redact"}
+}
