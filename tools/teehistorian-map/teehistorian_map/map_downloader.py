@@ -19,6 +19,19 @@ from teehistorian_shared import (
 from teehistorian_header import parse_header
 
 
+def _map_filename(map_name: object) -> str:
+    """Return a safe file name for a map name taken from an untrusted header."""
+    if (
+        not isinstance(map_name, str)
+        or map_name in ("", ".", "..")
+        or "\\" in map_name
+        or "\0" in map_name
+        or Path(map_name).name != map_name
+    ):
+        raise ValueError(f"Unsafe map name in header: {map_name!r}")
+    return f"{map_name}.map"
+
+
 def _create_s3_client(
     endpoint: str,
     access_key: Optional[str],
@@ -190,6 +203,8 @@ def download_map(
     # Build the S3 key from header
     key = _build_map_key(header, key_pattern)
 
+    filename = _map_filename(header.get("map_name", "unknown")) if save else ""
+
     # Create S3 client
     try:
         client = _create_s3_client(
@@ -221,10 +236,8 @@ def download_map(
     if not save:
         return data
 
-    # Determine output filename from map_name
-    map_name = header.get("map_name", "unknown")
     out_dir = get_download_dir(str(output_dir) if output_dir else None, profile="maps")
-    output_path = out_dir / f"{map_name}.map"
+    output_path = out_dir / filename
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_bytes(data)
     return output_path
