@@ -12,7 +12,7 @@ permissions: {}
 jobs:
   deploy-docs:
     name: Deploy Documentation
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, light]
     permissions:
       contents: write
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -67,7 +67,7 @@ jobs:
 
   build-docs:
     name: Build Documentation (PR)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, light]
     permissions:
       contents: read
     if: github.event_name == 'pull_request'

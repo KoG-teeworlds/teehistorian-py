@@ -19,7 +19,7 @@ env:
 jobs:
   python-support:
     name: Load Python support policy
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, light]
     permissions:
       contents: read
     outputs:
@@ -46,7 +46,7 @@ jobs:
     # Python 3.8-3.10 are not published for the Ubuntu 26.04 runner used by
     # ubuntu-latest. Pin the supported image until those Python versions leave
     # the package's compatibility matrix.
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, heavy]
     permissions:
       contents: read
       id-token: write # For OIDC token access
@@ -136,7 +136,7 @@ jobs:
   prerelease-compatibility:
     name: Experimental Python (${{ matrix.python-version }})
     needs: python-support
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, heavy]
     continue-on-error: true
     permissions:
       contents: read
@@ -222,7 +222,7 @@ jobs:
   # Build source distribution
   build-sdist:
     name: Build source distribution
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, heavy]
     permissions:
       contents: read
     needs: test
@@ -258,7 +258,7 @@ jobs:
   # Publish to PyPI
   publish:
     name: Publish to PyPI
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, light]
     needs: [build-wheels, build-sdist]
     if: github.event_name == 'release' && github.event.action == 'published'
     environment:
@@ -290,7 +290,7 @@ jobs:
   # Publish to TestPyPI for testing
   publish-test:
     name: Publish to TestPyPI
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, light]
     needs: [build-wheels, build-sdist]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     environment:

@@ -18,7 +18,7 @@ env:
 jobs:
   security-audit:
     name: Security Audit
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, heavy]
     permissions:
       contents: read
 
@@ -80,7 +80,7 @@ jobs:
 
   python-security:
     name: Python Security Scan
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, light]
     permissions:
       contents: read
 

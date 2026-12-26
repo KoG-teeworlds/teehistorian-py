@@ -34,7 +34,7 @@ cargo test --test '*'
 pytest benchmarks/ --benchmark-only
 ```
 
-Workflows: build.yml (tests over the supported Python matrix from python-support.json, wheels, publish on tags), pr-checks.yml, security.yml, docs.yml (mkdocs), benchmark.yml, dependency-bump.yml. docs/contributing.md also names black, isort and mypy for the Python code.
+Workflows: build.yml (tests over the supported Python matrix from python-support.json, wheels, publish on tags), pr-checks.yml, security.yml, docs.yml (mkdocs), benchmark.yml. docs/contributing.md also names black, isort and mypy for the Python code.
 
 ## Rules of this repository
 
