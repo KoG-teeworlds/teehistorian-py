@@ -3,8 +3,6 @@ name: Performance Benchmarks
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,7 +11,7 @@ permissions:
 jobs:
   benchmark:
     name: Run Benchmarks
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, heavy]
     outputs:
       results-exist: ${{ steps.check_results.outputs.results_exist }}
 
@@ -38,9 +36,7 @@ jobs:
 
       - name: Set up Rust
         if: steps.check_benchmarks.outputs.benchmarks_exist == 'true'
-        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
-        with:
-          toolchain: stable
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
 
       - name: Create virtual environment
         if: steps.check_benchmarks.outputs.benchmarks_exist == 'true'
@@ -88,7 +84,7 @@ jobs:
     name: Publish Benchmark Results
     if: github.event_name == 'push' && needs.benchmark.outputs.results-exist == 'true'
     needs: benchmark
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, light]
     permissions:
       contents: write
 
