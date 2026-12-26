@@ -108,6 +108,13 @@ jobs:
           source .venv/bin/activate
           pytest tests/test_*.py -v --cov=src/python/teehistorian_py --cov-report=xml --cov-report=html --cov-report=term-missing --cov-branch
 
+      - name: Run tool tests
+        run: |
+          source .venv/bin/activate
+          pip install boto3
+          pip install --no-deps -e tools/shared -e tools/teehistorian-header -e tools/teehistorian-map
+          pytest tools/teehistorian-map/tests -v --tb=short
+
       - name: Upload coverage to Codecov
         if: matrix.python-version == '3.11'
         uses: codecov/codecov-action@v5
